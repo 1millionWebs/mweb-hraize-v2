@@ -101,7 +101,7 @@ export const Footer: React.FC = () => {
         </div>
 
         <div className="mt-8 flex flex-col sm:flex-row items-center sm:justify-between gap-4 text-[11px] font-bold text-sage-100/40">
-          <p>&copy; 2026 Hraize Advisory Services Private Limited. All rights reserved.</p>
+          <p>&copy; 2026 Hraize. All rights reserved.</p>
           <div className="flex gap-6">
             <button
               onClick={scrollToTop}
