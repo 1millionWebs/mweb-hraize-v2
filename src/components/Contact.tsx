@@ -298,22 +298,22 @@ export const Contact: React.FC<ContactProps> = ({ initialTab = "hr" }) => {
                     <MapPin className="h-4 w-4 text-sky-400 shrink-0 mt-1" />
                     <div>
                       <span className="block text-[10px] font-black uppercase tracking-wider text-sky-400/90">
-                        Corporate Headquarters
+                        Bengaluru
                       </span>
                       <p className="text-white/95 font-semibold leading-snug mt-1">
-                        Bengaluru, Karnataka, India
+                        Karnataka, India
                       </p>
                     </div>
                   </div>
 
                   <div className="flex items-start gap-3.5">
-                    <Building2 className="h-4 w-4 text-sky-400 shrink-0 mt-1" />
+                    <MapPin className="h-4 w-4 text-sky-400 shrink-0 mt-1" />
                     <div>
                       <span className="block text-[10px] font-black uppercase tracking-wider text-sky-400/90">
-                        Operational Delivery Hub
+                        Thanjavur
                       </span>
                       <p className="text-white/95 font-semibold leading-snug mt-1">
-                        Thanjavur, Tamil Nadu, India
+                        Tamil Nadu, India
                       </p>
                     </div>
                   </div>
