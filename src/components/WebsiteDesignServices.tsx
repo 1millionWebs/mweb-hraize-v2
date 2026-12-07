@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { motion } from "motion/react";
 import {
@@ -10,6 +10,7 @@ import {
   Cloud,
   Headphones,
   ArrowRight,
+  Check,
 } from "lucide-react";
 import { SectionLabel } from "./UIElements";
 import { ServiceHero } from "./ServiceHero";
@@ -22,43 +23,87 @@ const DISCLAIMER =
   "Delivered in collaboration with Hraize's technology development partner.";
 
 export const WebsiteDesignServices: React.FC<WebsiteDesignServicesProps> = () => {
-  // 6 Core IT Pillars (3x2 checkerboard layout)
+  const [activeCard, setActiveCard] = useState<string | null>(null);
+
+  // 6 Core IT Pillars (Interactive Image-Reveal Cards)
   const itServices = [
     {
       id: "web-seo",
       title: "Website Development & SEO",
       subtitle: "High-performance, responsive websites, CMS portals, and technical SEO built to convert.",
+      image: "/it-web-dev.jpg",
       icon: Globe,
+      details: [
+        "Custom Web Design & Architecture",
+        "Frontend & Backend Engineering",
+        "Technical SEO & Speed Tuning",
+        "CMS & E-Commerce Integration",
+      ],
     },
     {
       id: "mobile-apps",
       title: "Mobile App Development",
       subtitle: "Native and cross-platform iOS & Android applications engineered for speed and scale.",
+      image: "/it-mobile-apps.jpg",
       icon: Smartphone,
+      details: [
+        "Cross-Platform (Flutter & React Native)",
+        "Native iOS & Android Engineering",
+        "Clickable UI/UX Prototypes",
+        "App Store & Play Store Deployment",
+      ],
     },
     {
       id: "digital-marketing",
       title: "Digital Marketing & Growth",
       subtitle: "Data-driven search ads, paid social campaigns, and conversion-focused lead funnels.",
+      image: "/it-digital-marketing.jpg",
       icon: TrendingUp,
+      details: [
+        "Google Ads & Search Marketing",
+        "Brand Strategy & Visual Identity",
+        "B2B Lead Gen & Paid Social",
+        "Conversion Rate Optimization",
+      ],
     },
     {
       id: "erp-solutions",
       title: "Enterprise ERP & CRM",
       subtitle: "Tailored ERP modules, automated approvals, and unified customer lifecycle workflows.",
+      image: "/it-erp-solutions.jpg",
       icon: Layers,
+      details: [
+        "Custom ERP System Architecture",
+        "Workflow & Approval Automation",
+        "CRM & Deal Pipeline Tracking",
+        "Role-Based Access & Audit Logs",
+      ],
     },
     {
       id: "cloud-infra",
       title: "Cloud & Infrastructure",
       subtitle: "Resilient AWS/Azure setups, CI/CD pipelines, and automated multi-region backups.",
+      image: "/it-cloud-infra.jpg",
       icon: Cloud,
+      details: [
+        "AWS, Azure & GCP Migration",
+        "24/7 Server Health Monitoring",
+        "Automated CI/CD Pipelines",
+        "Multi-Region Backups & Recovery",
+      ],
     },
     {
       id: "it-support",
       title: "Dedicated IT Support",
       subtitle: "Proactive 24/7 monitoring, security patching, and ongoing technical maintenance.",
+      image: "/contact-1.png",
       icon: Headphones,
+      details: [
+        "Proactive Incident Resolution",
+        "SSL & Security Patch Management",
+        "Performance & Uptime Audits",
+        "Dedicated Technical Support Desk",
+      ],
     },
   ];
 
@@ -101,34 +146,91 @@ export const WebsiteDesignServices: React.FC<WebsiteDesignServicesProps> = () =>
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
             {itServices.map((svc, idx) => {
               const Icon = svc.icon;
-              const isTinted = idx % 2 === 0;
+              const isActive = activeCard === svc.id;
               return (
                 <motion.div
                   key={svc.id}
                   id={svc.id}
-                  initial={{ opacity: 0, y: 16 }}
+                  className="scroll-mt-28 relative h-[360px] rounded-2xl overflow-hidden cursor-pointer border border-navy-900/10 shadow-md group"
+                  initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.15 }}
-                  transition={{ duration: 0.4, delay: idx * 0.06, ease: "easeOut" }}
-                  whileHover={{ y: -4 }}
-                  className={`scroll-mt-28 group flex flex-col items-center justify-center text-center px-7 py-10 border transition-all duration-300 hover:border-sky-600 hover:shadow-lg hover:shadow-sky-900/5 ${isTinted
-                      ? "bg-sky-50 border-sky-600/35"
-                      : "bg-white border-sky-600/35"
-                    }`}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.45, delay: idx * 0.08 }}
+                  onHoverStart={() => setActiveCard(svc.id)}
+                  onHoverEnd={() => setActiveCard(null)}
+                  onClick={() => setActiveCard(isActive ? null : svc.id)}
                 >
-                  <Icon
-                    strokeWidth={1.5}
-                    className="h-11 w-11 text-sky-600 mb-5 transition-transform duration-300 group-hover:scale-110"
+                  {/* Background image */}
+                  <motion.div
+                    className="absolute inset-0 bg-cover bg-center"
+                    style={{ backgroundImage: `url(${svc.image})` }}
+                    animate={{ opacity: isActive ? 0 : 1 }}
+                    whileHover={{ opacity: 0 }}
+                    transition={{ duration: 0.35, ease: "easeInOut" }}
                   />
-                  <h3 className="text-base sm:text-lg font-black text-navy-900 tracking-tight mb-2.5 transition-colors duration-200 group-hover:text-sky-600">
-                    {svc.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-navy-900/60 font-medium leading-relaxed max-w-xs">
-                    {svc.subtitle}
-                  </p>
+
+                  {/* Gradient overlay on image */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-navy-900/90 via-navy-900/40 to-transparent" />
+
+                  {/* Title & summary - visible when collapsed at bottom */}
+                  <div className="absolute bottom-0 left-0 right-0 p-6">
+                    <h3 className="text-lg font-black text-white leading-tight">
+                      {svc.title}
+                    </h3>
+                    <p className="mt-1 text-xs text-white/75 line-clamp-2 font-medium">
+                      {svc.subtitle}
+                    </p>
+                  </div>
+
+                  {/* Details overlay - appears on hover (desktop) or tap (mobile) */}
+                  <motion.div
+                    className="absolute inset-0 p-6 flex flex-col justify-between bg-navy-card"
+                    animate={{
+                      opacity: isActive ? 1 : 0,
+                      pointerEvents: isActive ? "auto" : "none",
+                    }}
+                    whileHover={{ opacity: 1, pointerEvents: "auto" }}
+                    transition={{ duration: 0.35, ease: "easeInOut" }}
+                  >
+                    <div>
+                      <div className="flex items-center gap-3 mb-3">
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-sky-600/20 text-sky-400">
+                          <Icon className="h-5 w-5" />
+                        </div>
+                        <h4 className="text-base font-black text-white leading-tight">
+                          {svc.title}
+                        </h4>
+                      </div>
+
+                      <p className="text-xs text-white/70 font-medium mb-4 leading-relaxed">
+                        {svc.subtitle}
+                      </p>
+
+                      <ul className="space-y-2">
+                        {svc.details.map((detail, di) => (
+                          <li key={di} className="flex items-start gap-2">
+                            <Check className="h-3.5 w-3.5 text-sky-400 mt-0.5 shrink-0" />
+                            <span className="text-[11px] text-white/90 font-medium leading-snug">
+                              {detail}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div className="pt-3 border-t border-white/10 flex items-center justify-between">
+                      <Link
+                        href={`/contact?tab=website-solutions&service=${svc.id}`}
+                        className="inline-flex items-center gap-1 text-[11px] font-black uppercase text-sky-400 hover:text-white transition-colors"
+                      >
+                        Inquire Desk
+                        <ArrowRight className="h-3 w-3" />
+                      </Link>
+                    </div>
+                  </motion.div>
                 </motion.div>
               );
             })}
